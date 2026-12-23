@@ -132,12 +132,12 @@ export default function ContactSection({ onOpenConnect }) {
                 </div>
                 <div>
                   <h4 className="font-bold text-zinc-900 text-sm">Official Engineering Resume</h4>
-                  <p className="text-[11px] text-zinc-500 font-mono">Format: Verified PDF (108 KB)</p>
+                  <p className="text-[11px] text-zinc-500 font-mono">Format: PDF · Download</p>
                 </div>
               </div>
 
               <p className="text-xs text-zinc-600 leading-relaxed">
-                Contains complete academic scores (CGPA: 8.36, Intermediate: 97.4%), verified project breakdowns, 
+                Contains academic scores (CGPA: 8.36, Intermediate: 97.4%), project breakdowns, 
                 and institutional leadership records.
               </p>
 
