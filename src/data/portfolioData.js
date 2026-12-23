@@ -1,7 +1,7 @@
 export const personalInfo = {
   name: "Karthik Suthari",
-  role: "Student Founder & Computer Science Engineer",
-  subRole: "Full-Stack Developer · Applied AI & Android Systems Builder",
+  role: "Founder & Full-Stack Software Engineer",
+  subRole: "AI Automation · Full-Stack Engineering · Android Systems",
   college: "CMR Engineering College, Hyderabad",
   degree: "B.E. Computer Science Engineering",
   cgpa: "8.36 / 10",
@@ -20,17 +20,17 @@ export const personalInfo = {
   startupUrl: "https://www.eventbridge.tech",
   resumePath: "./Karthik_Suthari_Resume.pdf",
   portrait: "./assets/karthik-portrait.jpg",
-  status: "Shortlisted: Workday Student Ambassador · Founder @ EventBridge",
-  headline: "Engineering student-focused networks, mobile systems, and applied AI workflows.",
-  summary: "Computer Science undergraduate (CGPA: 8.36/10) at CMR Engineering College and founder of EventBridge.Tech. Shortlisted as a Workday Student Ambassador. I leverage AI as an execution multiplier to rapidly prototype and build systems, while taking full ownership of database schemas, vector pipelines (pgvector), and native mobile architectures."
+  status: "Founder @ EventBridge.Tech · Hackathon Winner · GeeksforGeeks Campus Mantri",
+  headline: "Building full-stack products, AI automation pipelines, and Android systems.",
+  summary: "Computer Science undergraduate (2028) at CMR Engineering College (CGPA 8.36/10) and founder of EventBridge.Tech. I build full-stack products, AI opportunity-discovery pipelines, semantic matching systems, and native Android applications using React, Node.js, Python, Supabase, Kotlin, and LLM APIs."
 };
 
 export const metrics = [
   { label: "B.E. CSE CGPA", value: "8.36", detail: "CMR Engineering College" },
   { label: "Class XII Score", value: "97.4%", detail: "Alphores Junior College" },
-  { label: "Ambassador", value: "Workday", detail: "Shortlisted Student Ambassador" },
+  { label: "Leadership", value: "GfG", detail: "Campus Mantri (2026)" },
   { label: "Founder", value: "EventBridge", detail: "Student Opportunity Platform" },
-  { label: "Hackathons", value: "10+", detail: "Competed & Shipped" },
+  { label: "Hackathon", value: "1st", detail: "GiGPoint Winner" },
   { label: "Innovation Entry", value: "YUKTI NIR", detail: "National Innovation Repo" }
 ];
 
@@ -223,21 +223,21 @@ export const engineeringProjects = [
   },
   {
     id: "gigpoint",
-    name: "GiGPoint: Commerce Platform & Blueprint",
-    badge: "Full-Stack Web & Product Design",
+    name: "GiGPoint: B2B & Retail Commerce PWA",
+    badge: "Hackathon Winner · Full-Stack Commerce",
     category: "fullstack",
     role: "Product Architect & Full-Stack Engineer",
     github: "https://github.com/karthikSuthari/GiGPoint",
-    summary: "A comprehensive customer-centric mobile commerce platform blueprint and implementation (Next.js, TypeScript, Supabase) designed with full product requirements, user journey maps, and database schemas.",
+    summary: "Hackathon-winning mobile-first B2B and retail commerce PWA with a searchable 35-SKU catalog, product comparison, persistent carts, retail checkout, bulk RFQs, and role-based portals.",
     problem: "Specialized service commerce platforms suffer from fragmented order tracking, unclear user flows, and poorly structured relational databases for order fulfillment.",
-    solution: "Delivered a complete product engineering blueprint: competitor analysis, Google Stitch high-fidelity wireframes, comprehensive Supabase relational schemas, and Next.js frontend architecture.",
+    solution: "Built a Next.js and Supabase commerce application with customer, distributor, and administrator portals; order routing, live delivery tracking, QR/POS verification, and an AI product advisor.",
     stack: [
       "Next.js 14",
       "TypeScript",
       "Supabase / PostgreSQL",
       "Tailwind CSS",
       "System Architecture",
-      "Stitch Wireframing"
+      "Zustand"
     ],
     workflowSteps: [
       { step: "01", title: "Research & Journey", desc: "Mapped end-to-end user journeys and competitor capabilities across industrial commerce platforms." },
