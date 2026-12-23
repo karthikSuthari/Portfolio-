@@ -100,10 +100,10 @@ export const founderInitiative = {
 export const engineeringProjects = [
   {
     id: "hexnil",
-    name: "HexNil: Android Performance & Bug Detection System",
+    name: "HexNil: Android Performance & Bug Detection System (Paused)",
     badge: "Native Android · Diagnostic & OS Telemetry",
     category: "mobile",
-    role: "Founder & Android Developer",
+    role: "Android Developer · Development Paused",
     github: "https://github.com/karthikSuthari/HexNil",
     summary: "A native Android diagnostic app built in Kotlin and Jetpack Compose (Material 3) that monitors real-time battery health, RAM usage, storage fragmentation, and OS metrics to compute a 0–100% device health score.",
     problem: "After Android OS updates, users and developers lack clear visibility into battery degradation, memory pressure, storage fragmentation, and subtle performance regressions.",
