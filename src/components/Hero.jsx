@@ -28,10 +28,7 @@ export default function Hero({ onOpenConnect }) {
           <span className="text-zinc-300">|</span>
           <span className="font-medium text-zinc-900">Founder of EventBridge.Tech</span>
           <span className="text-zinc-300">|</span>
-          <span className="font-semibold text-emerald-700 flex items-center gap-1">
-            <Award className="w-3.5 h-3.5" />
-            Workday Ambassador Shortlist
-          </span>
+          <span className="font-semibold text-emerald-700 flex items-center gap-1"><Award className="w-3.5 h-3.5" /> GiGPoint Hackathon Winner</span>
         </div>
 
         {/* Main Grid: Copy on Left, Portrait & Cards on Right */}
@@ -53,8 +50,7 @@ export default function Hero({ onOpenConnect }) {
             {/* Sub-Headline / Supporting copy */}
             <p className="text-base sm:text-lg text-zinc-600 leading-relaxed max-w-2xl font-normal">
               I’m Karthik, a Computer Science undergraduate and hands-on software engineer based in Hyderabad. 
-              As the founder of <span className="font-semibold text-zinc-900 underline decoration-zinc-300 underline-offset-4">EventBridge</span> and 
-              a full-stack engineer, 
+              As the founder of <span className="font-semibold text-zinc-900 underline decoration-zinc-300 underline-offset-4">EventBridge.Tech</span>, 
               I design and ship practical systems—from AI-powered workflows to full-stack web platforms, 
               native Android apps (Jetpack Compose), and semantic vector engines (<span className="font-mono text-xs bg-zinc-100 px-1.5 py-0.5 rounded text-zinc-800">pgvector</span> + embeddings).
             </p>
@@ -63,7 +59,7 @@ export default function Hero({ onOpenConnect }) {
             <div className="flex flex-wrap gap-2 pt-1">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-zinc-100 text-zinc-800 text-xs font-medium">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                Workday Ambassador Shortlist
+                GeeksforGeeks Campus Mantri
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-zinc-100 text-zinc-800 text-xs font-medium">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
