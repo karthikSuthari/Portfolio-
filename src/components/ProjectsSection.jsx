@@ -18,7 +18,7 @@ export default function ProjectsSection() {
   const [filter, setFilter] = useState('all');
 
   const categories = [
-    { id: 'all', label: 'All Systems (5)' },
+    { id: 'all', label: `All Systems (${engineeringProjects.length})` },
     { id: 'ai', label: 'Applied AI & RAG' },
     { id: 'mobile', label: 'Android & Mobile OS' },
     { id: 'cloud', label: 'Cloud Automation' },
@@ -54,7 +54,8 @@ export default function ProjectsSection() {
               <button
                 key={cat.id}
                 onClick={() => setFilter(cat.id)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                aria-pressed={filter === cat.id}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 ${
                   filter === cat.id
                     ? 'bg-zinc-900 text-white shadow-sm'
                     : 'text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100'
