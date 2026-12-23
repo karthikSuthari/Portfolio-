@@ -1,6 +1,6 @@
 export const personalInfo = {
   name: "Karthik Suthari",
-  role: "Founder & Full-Stack Software Engineer",
+  role: "Founder · Full-Stack Engineer · Android Developer",
   subRole: "AI Automation · Full-Stack Engineering · Android Systems",
   college: "CMR Engineering College, Hyderabad",
   degree: "B.E. Computer Science Engineering",
@@ -20,7 +20,7 @@ export const personalInfo = {
   startupUrl: "https://www.eventbridge.tech",
   resumePath: "./Karthik_Suthari_Resume.pdf",
   portrait: "./assets/karthik-portrait.jpg",
-  status: "Founder @ EventBridge.Tech · Hackathon Winner · GeeksforGeeks Campus Mantri",
+  status: "Founder @ EventBridge.Tech · Campus Lead @ Cloud Junction · IIT Roorkee E-Summit Ambassador",
   headline: "Building full-stack products, AI automation pipelines, and Android systems.",
   summary: "Computer Science undergraduate (2028) at CMR Engineering College (CGPA 8.36/10) and founder of EventBridge.Tech. I build full-stack products, AI opportunity-discovery pipelines, semantic matching systems, and native Android applications using React, Node.js, Python, Supabase, Kotlin, and LLM APIs."
 };
@@ -100,10 +100,10 @@ export const founderInitiative = {
 export const engineeringProjects = [
   {
     id: "hexnil",
-    name: "Hexnil: Mobile Automated Diagnostic Assistant",
+    name: "HexNil: Android Performance & Bug Detection System",
     badge: "Native Android · Diagnostic & OS Telemetry",
     category: "mobile",
-    role: "Android & Systems Developer",
+    role: "Founder & Android Developer",
     github: "https://github.com/karthikSuthari/HexNil",
     summary: "A native Android diagnostic app built in Kotlin and Jetpack Compose (Material 3) that monitors real-time battery health, RAM usage, storage fragmentation, and OS metrics to compute a 0–100% device health score.",
     problem: "After Android OS updates, users and developers lack clear visibility into battery degradation, memory pressure, storage fragmentation, and subtle performance regressions.",
@@ -253,6 +253,27 @@ export const engineeringProjects = [
 
 export const leadershipAndCommunity = [
   {
+    id: "cloud-junction-lead",
+    category: "Campus Leadership",
+    title: "Cloud Junction Campus Lead",
+    role: "Campus Lead · Dec 2026–Present",
+    location: "India · Remote",
+    image: null,
+    description: "Selected as a Cloud Junction Campus Lead to represent the community at college and promote cloud computing opportunities.",
+    badge: "Current Role"
+  },
+  {
+    id: "iit-roorkee-esummit",
+    category: "Campus Leadership",
+    title: "IIT Roorkee E-Summit ’27 Campus Ambassador",
+    role: "Campus Ambassador · Dec 2026–Present",
+    location: "India · Remote",
+    image: null,
+    description: "Selected as a campus ambassador for IIT Roorkee’s E-Summit ’27, supporting entrepreneurship outreach at the college level.",
+    badge: "Current Role"
+  },
+
+  {
     id: "workday-ambassador",
     category: "Corporate Leadership Program",
     title: "Workday Developer Meetup",
@@ -286,10 +307,10 @@ export const leadershipAndCommunity = [
     id: "geeksforgeeks-campus",
     category: "Campus Leadership",
     title: "GeeksforGeeks Campus Mantri",
-    role: "Campus Ambassador & Developer Lead",
+    role: "Campus Mantri (Jun–Dec 2026)",
     location: "CMR Engineering College",
     image: null,
-    description: "Appointed as the official GeeksforGeeks Campus Mantri representing CMR Engineering College. Organized coding challenges, technical peer learning groups, DSA problem-solving sessions, and bridge workshops between students and industrial platforms.",
+    description: "Served as GeeksforGeeks Campus Mantri from June to December 2026, supporting student coding practice, peer learning, and developer community engagement.",
     badge: "Campus Leadership"
   },
   {
@@ -381,6 +402,8 @@ export const workingPhilosophy = [
 ];
 
 export const timelineMilestones = [
+  { badge: "DEC 2026 · PRESENT", title: "Cloud Junction Campus Lead", organization: "Cloud Junction", description: "Selected to represent Cloud Junction on campus and share cloud computing opportunities.", type: "leadership" },
+  { badge: "DEC 2026 · PRESENT", title: "IIT Roorkee E-Summit ’27 Campus Ambassador", organization: "E-Summit ’27 · IIT Roorkee", description: "Selected as a campus ambassador to support student entrepreneurship outreach.", type: "leadership" },
   {
     badge: "DEVELOPER COMMUNITY",
     title: "Workday Developer Meetup",
@@ -432,9 +455,9 @@ export const timelineMilestones = [
   },
   {
     badge: "CAMPUS LEADERSHIP",
-    title: "GeeksforGeeks Campus Mantri & YUKTI NIR",
+    title: "GeeksforGeeks Campus Mantri (Jun–Dec 2026) & YUKTI NIR",
     organization: "Campus & National Innovation Cell",
-    description: "Appointed GfG Campus Mantri for peer developer enablement; submitted student startup blueprints to the YUKTI National Innovation Repository.",
+    description: "Served as GfG Campus Mantri from June to December 2026; submitted student startup concepts to the YUKTI National Innovation Repository.",
     type: "leadership"
   },
   {
