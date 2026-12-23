@@ -255,12 +255,12 @@ export const leadershipAndCommunity = [
   {
     id: "workday-ambassador",
     category: "Corporate Leadership Program",
-    title: "Workday Student Ambassador (Shortlisted)",
-    role: "Candidate & Hyderabad Meetup Attendee",
+    title: "Workday Developer Meetup",
+    role: "Developer Meetup Attendee",
     location: "Deloitte University, Hyderabad",
     image: "./assets/workday-meetup-deloitte.jpg",
-    description: "Participated in Workday's inaugural offline developer meetup at Deloitte University Hyderabad, engaging directly with cloud platform architects and engineering executives. Following the engagement, successfully shortlisted for the competitive Workday Student Ambassador program with upcoming selection rounds.",
-    badge: "Workday Ambassador Shortlist"
+    description: "Participated in Workday's inaugural offline developer meetup at Deloitte University Hyderabad, engaging directly with cloud platform architects and engineering executives. ",
+    badge: "Developer Community"
   },
   {
     id: "google-gemini",
@@ -382,10 +382,10 @@ export const workingPhilosophy = [
 
 export const timelineMilestones = [
   {
-    badge: "ACTIVE RECOGNITION",
-    title: "Shortlisted: Workday Student Ambassador",
-    organization: "Workday University Program",
-    description: "Shortlisted for the Workday Student Ambassador role following participation at the Deloitte University developer meetup; preparing for ambassador session.",
+    badge: "DEVELOPER COMMUNITY",
+    title: "Workday Developer Meetup",
+    organization: "Workday · Hyderabad",
+    description: "Participated in the Workday developer meetup at Deloitte University, Hyderabad.",
     type: "leadership"
   },
   {
