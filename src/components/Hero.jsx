@@ -43,19 +43,19 @@ export default function Hero({ onOpenConnect }) {
             {/* Primary Headline */}
             <div className="space-y-2">
               <div className="text-xs font-mono uppercase tracking-widest text-zinc-500">
-                Personal Engineering Dossier
+                Founder · Full-Stack Engineer · AI Automation
               </div>
               <h1 className="text-3xl sm:text-5xl lg:text-5xl font-extrabold tracking-tight text-zinc-950 leading-[1.12]">
-                Engineering student networks, mobile systems, and applied AI workflows.
+                I build full-stack products and AI automation that solve real problems.
               </h1>
             </div>
 
             {/* Sub-Headline / Supporting copy */}
             <p className="text-base sm:text-lg text-zinc-600 leading-relaxed max-w-2xl font-normal">
-              I am a Computer Science Engineering student and product builder in Hyderabad. 
+              I’m Karthik, a Computer Science undergraduate and hands-on software engineer based in Hyderabad. 
               As the founder of <span className="font-semibold text-zinc-900 underline decoration-zinc-300 underline-offset-4">EventBridge</span> and 
-              shortlisted <span className="font-semibold text-zinc-900">Workday Student Ambassador</span>, 
-              I leverage AI as a 10x velocity multiplier while owning the architecture—building full-stack web platforms, 
+              a full-stack engineer, 
+              I design and ship practical systems—from AI-powered workflows to full-stack web platforms, 
               native Android apps (Jetpack Compose), and semantic vector engines (<span className="font-mono text-xs bg-zinc-100 px-1.5 py-0.5 rounded text-zinc-800">pgvector</span> + embeddings).
             </p>
 
@@ -86,10 +86,10 @@ export default function Hero({ onOpenConnect }) {
             {/* CTAs */}
             <div className="pt-2 flex flex-wrap items-center gap-3">
               <a
-                href="#eventbridge"
+                href="#projects"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-zinc-900 text-white hover:bg-zinc-800 text-sm font-semibold transition-all shadow-card hover:shadow-elevated hover:-translate-y-0.5"
               >
-                <span>Explore EventBridge</span>
+                <span>Explore My Work</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
 

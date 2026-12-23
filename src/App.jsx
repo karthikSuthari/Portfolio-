@@ -19,11 +19,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#fafafa] text-zinc-900 selection:bg-zinc-900 selection:text-white">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-zinc-950 focus:px-4 focus:py-3 focus:text-white">Skip to main content</a>
       {/* Navigation */}
       <Navbar onOpenConnect={() => setConnectModalOpen(true)} />
 
       {/* Main Content */}
-      <main>
+      <main id="main-content">
         {/* 1. Hero Section */}
         <Hero onOpenConnect={() => setConnectModalOpen(true)} />
 
