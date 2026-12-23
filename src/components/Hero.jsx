@@ -59,7 +59,7 @@ export default function Hero({ onOpenConnect }) {
             <div className="flex flex-wrap gap-2 pt-1">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-zinc-100 text-zinc-800 text-xs font-medium">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                GeeksforGeeks Campus Mantri
+                Cloud Junction Campus Lead
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-zinc-100 text-zinc-800 text-xs font-medium">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
@@ -67,7 +67,7 @@ export default function Hero({ onOpenConnect }) {
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-zinc-100 text-zinc-800 text-xs font-medium">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                YUKTI NIR Nominee
+                IIT Roorkee E-Summit ’27 Ambassador
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-zinc-100 text-zinc-800 text-xs font-medium">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
