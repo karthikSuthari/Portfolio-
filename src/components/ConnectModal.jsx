@@ -1,179 +1,222 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { personalInfo } from '../data/portfolioData';
-import { X, Copy, Check, Mail, Phone, MapPin, Send, ExternalLink, ArrowRight } from 'lucide-react';
+import { X, Copy, Check, Mail, ExternalLink } from 'lucide-react';
 
-export default function ConnectModal({ isOpen, onClose }) {
-  if (!isOpen) return null;
+const inquiryTemplates = {
+  internship: {
+    label: 'Internship',
+    subject: 'Software Engineering Internship Inquiry',
+    body: "Hi Karthik,\n\nI came across your portfolio and wanted to reach out regarding a software engineering internship opportunity at [Company].",
+  },
+  collaboration: {
+    label: 'Collaboration',
+    subject: 'Project / Hackathon Collaboration',
+    body: "Hi Karthik,\n\nI'd love to collaborate on [Project / Event]. Here's a quick overview:",
+  },
+  eventbridge: {
+    label: 'EventBridge',
+    subject: 'EventBridge Inquiry',
+    body: "Hi Karthik,\n\nI'm reaching out regarding EventBridge and would like to connect about:",
+  },
+  general: {
+    label: 'General',
+    subject: 'Hello from your portfolio',
+    body: 'Hi Karthik,\n\n',
+  },
+};
 
-  const [copied, setCopied] = useState(false);
-  const [inquiryType, setInquiryType] = useState('fellowship');
+export default function ConnectModal({ onClose }) {
+  const [inquiryType, setInquiryType] = useState('internship');
   const [senderName, setSenderName] = useState('');
   const [senderOrg, setSenderOrg] = useState('');
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState(inquiryTemplates.internship.body);
+  const [copied, setCopied] = useState(false);
+  const closeButtonRef = useRef(null);
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText(personalInfo.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+  useEffect(() => {
+    const prevActive = document.activeElement;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        onClose();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+      if (prevActive instanceof HTMLElement) {
+        prevActive.focus();
+      }
+    };
+  }, [onClose]);
+
+  const handleSelectType = (key) => {
+    setInquiryType(key);
+    setMessage(inquiryTemplates[key].body);
   };
 
-  const templates = {
-    fellowship: "Hi Karthik, I'm reaching out from [Fellowship/Program Name]. We reviewed your work on EventBridge and your technical background, and we'd like to discuss an opportunity...",
-    startup: "Hi Karthik, I run/recruit for [Startup/Company Name]. We have an opening in backend / applied AI / product engineering and were impressed by your project execution...",
-    collab: "Hi Karthik, I'm building a project in [Domain] and would love to collaborate or invite you to compete together at an upcoming hackathon...",
-    mentorship: "Hi Karthik, great to connect. I'd love to chat about your experience scaling EventBridge and exploring applied AI architectures..."
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(personalInfo.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
   };
 
-  const handleSelectTemplate = (type) => {
-    setInquiryType(type);
-    setMessage(templates[type]);
-  };
-
-  const handleSubmitMailto = (e) => {
-    e.preventDefault();
-    const subject = encodeURIComponent(`[${inquiryType.toUpperCase()}] Opportunity / Connect with Karthik Suthari`);
-    const bodyText = encodeURIComponent(
-      `Name: ${senderName || 'Not specified'}\nOrganization: ${senderOrg || 'Not specified'}\nInquiry Type: ${inquiryType}\n\nMessage:\n${message || templates[inquiryType]}`
-    );
-    window.location.href = `mailto:${personalInfo.email}?subject=${subject}&body=${bodyText}`;
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const template = inquiryTemplates[inquiryType];
+    const subject = encodeURIComponent(template.subject);
+    const meta = [
+      senderName ? `Name: ${senderName}` : null,
+      senderOrg ? `Organization: ${senderOrg}` : null,
+    ]
+      .filter(Boolean)
+      .join('\n');
+    const fullBody = meta ? `${message}\n\n--\n${meta}` : message;
+    window.location.href = `mailto:${personalInfo.email}?subject=${subject}&body=${encodeURIComponent(fullBody)}`;
   };
 
   return (
-    <div 
-      className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/80 backdrop-blur-md p-4 sm:p-6 animate-in fade-in duration-200"
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/70 backdrop-blur-sm p-4 sm:p-6"
       onClick={onClose}
+      role="presentation"
     >
-      <div 
-        className="relative max-w-xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-zinc-200 max-h-[92vh] flex flex-col"
-        onClick={(e) => e.stopPropagation()}
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="connect-modal-title"
+        className="relative max-w-lg w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-zinc-200 max-h-[92vh] flex flex-col"
+        onClick={(event) => event.stopPropagation()}
       >
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-100 bg-zinc-50/80">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-200 bg-zinc-50">
           <div>
-            <h3 className="font-semibold text-zinc-900 text-base">Let's Connect & Collaborate</h3>
-            <p className="text-xs text-zinc-500 font-mono">Direct Channel to Karthik Suthari</p>
+            <h2 id="connect-modal-title" className="font-bold text-zinc-950 text-base">
+              Contact {personalInfo.name}
+            </h2>
+            <p className="text-xs text-zinc-500">Opens your default email client — no server form storage.</p>
           </div>
-          <button 
+          <button
+            ref={closeButtonRef}
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 hover:bg-zinc-200/50 transition-colors"
+            className="p-1.5 rounded-lg text-zinc-500 hover:text-zinc-900 hover:bg-zinc-200/70 transition-colors"
+            aria-label="Close contact dialog"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="p-6 overflow-y-auto space-y-6">
-          {/* Quick Copy Card */}
-          <div className="p-4 rounded-xl bg-zinc-50 border border-zinc-200/80 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3 truncate">
-              <div className="w-10 h-10 rounded-lg bg-zinc-900 text-white flex items-center justify-center shrink-0">
-                <Mail className="w-5 h-5" />
-              </div>
-              <div className="truncate">
-                <div className="text-xs text-zinc-500 font-mono">DIRECT INBOX</div>
-                <div className="text-sm font-semibold text-zinc-900 font-mono truncate">{personalInfo.email}</div>
-              </div>
+        <div className="p-6 overflow-y-auto space-y-5">
+          <div className="p-3.5 rounded-xl bg-zinc-50 border border-zinc-200 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Mail className="w-4 h-4 text-zinc-600 shrink-0" aria-hidden="true" />
+              <span className="text-xs sm:text-sm font-mono font-medium text-zinc-900 truncate">
+                {personalInfo.email}
+              </span>
             </div>
             <button
-              onClick={copyEmail}
-              className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                copied 
-                  ? 'bg-emerald-600 text-white shadow-sm' 
-                  : 'bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-100'
+              type="button"
+              onClick={handleCopyEmail}
+              className={`shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                copied
+                  ? 'bg-emerald-700 text-white'
+                  : 'bg-white border border-zinc-300 text-zinc-800 hover:bg-zinc-100'
               }`}
             >
-              {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copied ? 'Copied!' : 'Copy'}</span>
+              {copied ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
+              <span>{copied ? 'Copied' : 'Copy'}</span>
             </button>
           </div>
 
-          {/* Inquiry Type Selector */}
-          <div>
-            <label className="block text-xs font-mono text-zinc-500 uppercase tracking-wider mb-2">
-              Select Discussion Context
-            </label>
+          <fieldset className="space-y-2">
+            <legend className="text-xs font-mono uppercase tracking-wider text-zinc-500">
+              Topic
+            </legend>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {[
-                { id: 'fellowship', label: 'Fellowship' },
-                { id: 'startup', label: 'Startup / Role' },
-                { id: 'collab', label: 'Collaborate' },
-                { id: 'mentorship', label: 'Chat / Mentor' }
-              ].map((opt) => (
+              {Object.entries(inquiryTemplates).map(([key, item]) => (
                 <button
-                  key={opt.id}
+                  key={key}
                   type="button"
-                  onClick={() => handleSelectTemplate(opt.id)}
-                  className={`py-2 px-2.5 rounded-lg text-xs font-medium text-center transition-all border ${
-                    inquiryType === opt.id
-                      ? 'bg-zinc-900 text-white border-zinc-900 shadow-sm'
-                      : 'bg-white text-zinc-600 border-zinc-200 hover:bg-zinc-50'
+                  aria-pressed={inquiryType === key}
+                  onClick={() => handleSelectType(key)}
+                  className={`py-2 px-2.5 rounded-lg text-xs font-semibold border transition-colors ${
+                    inquiryType === key
+                      ? 'bg-zinc-900 text-white border-zinc-900'
+                      : 'bg-white text-zinc-700 border-zinc-200 hover:bg-zinc-50'
                   }`}
                 >
-                  {opt.label}
+                  {item.label}
                 </button>
               ))}
             </div>
-          </div>
+          </fieldset>
 
-          {/* Form */}
-          <form onSubmit={handleSubmitMailto} className="space-y-3.5">
+          <form onSubmit={handleSubmit} className="space-y-3.5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] font-mono text-zinc-500 mb-1">YOUR NAME</label>
-                <input 
-                  type="text" 
+                <label htmlFor="contact-name" className="block text-xs font-medium text-zinc-700 mb-1">
+                  Your name (optional)
+                </label>
+                <input
+                  id="contact-name"
+                  type="text"
                   value={senderName}
                   onChange={(e) => setSenderName(e.target.value)}
-                  placeholder="e.g. Sarah Chen"
-                  className="w-full text-xs px-3 py-2 rounded-lg border border-zinc-200 focus:outline-none focus:ring-1 focus:ring-zinc-900 focus:border-zinc-900"
+                  className="w-full text-sm px-3 py-2 rounded-lg border border-zinc-300 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:border-emerald-700"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-mono text-zinc-500 mb-1">ORGANIZATION / PROGRAM</label>
-                <input 
-                  type="text" 
+                <label htmlFor="contact-org" className="block text-xs font-medium text-zinc-700 mb-1">
+                  Organization (optional)
+                </label>
+                <input
+                  id="contact-org"
+                  type="text"
                   value={senderOrg}
                   onChange={(e) => setSenderOrg(e.target.value)}
-                  placeholder="e.g. Neo / Sequoia / Acme Corp"
-                  className="w-full text-xs px-3 py-2 rounded-lg border border-zinc-200 focus:outline-none focus:ring-1 focus:ring-zinc-900 focus:border-zinc-900"
+                  className="w-full text-sm px-3 py-2 rounded-lg border border-zinc-300 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:border-emerald-700"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-[11px] font-mono text-zinc-500 mb-1">MESSAGE DRAFT</label>
-              <textarea 
-                rows="4"
-                value={message || templates[inquiryType]}
+              <label htmlFor="contact-message" className="block text-xs font-medium text-zinc-700 mb-1">
+                Message draft
+              </label>
+              <textarea
+                id="contact-message"
+                rows={4}
+                value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                className="w-full text-xs px-3 py-2 rounded-lg border border-zinc-200 focus:outline-none focus:ring-1 focus:ring-zinc-900 focus:border-zinc-900 font-sans"
+                className="w-full text-sm px-3 py-2 rounded-lg border border-zinc-300 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:border-emerald-700"
               />
             </div>
 
-            <div className="pt-2 flex items-center justify-between">
-              <span className="text-[11px] text-zinc-400 font-mono">
-                Opens your default email client
-              </span>
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
+              <a
+                href={`mailto:${personalInfo.email}`}
+                className="text-xs font-medium text-zinc-600 hover:text-zinc-950 underline underline-offset-4"
+              >
+                Open blank email instead
+              </a>
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-zinc-900 text-white hover:bg-zinc-800 text-xs font-semibold shadow-sm transition-all"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-zinc-900 text-white hover:bg-zinc-800 text-xs font-semibold transition-colors"
               >
-                <span>Send via Email</span>
-                <Send className="w-3.5 h-3.5" />
+                <span>Open in Email App</span>
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             </div>
           </form>
-
-          {/* Direct channels info */}
-          <div className="pt-4 border-t border-zinc-100 grid grid-cols-2 gap-3 text-xs text-zinc-600 font-mono">
-            <div className="flex items-center gap-1.5">
-              <Phone className="w-3.5 h-3.5 text-zinc-400" />
-              <span>{personalInfo.phone}</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-zinc-400" />
-              <span>Medchal, Hyderabad</span>
-            </div>
-          </div>
         </div>
       </div>
     </div>

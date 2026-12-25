@@ -1,14 +1,14 @@
 {
   "name": "karthik-suthari-portfolio",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite dev.html",
-    "build": "vite build",
-    "preview": "vite preview",
+    "dev": "vite",
+    "build": "vite build && node scripts/finalize-build.mjs",
+    "preview": "vite preview --outDir docs",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d docs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

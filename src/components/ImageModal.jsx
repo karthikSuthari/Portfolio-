@@ -1,64 +1,78 @@
-import React from 'react';
-import { X, ExternalLink, Calendar, MapPin, Award } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import { X, MapPin } from 'lucide-react';
 
-export default function ImageModal({ image, title, category, description, location, badge, onClose }) {
-  if (!image) return null;
+export default function ImageModal({ item, onClose }) {
+  const closeButtonRef = useRef(null);
+
+  useEffect(() => {
+    const prevActive = document.activeElement;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        onClose();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+      if (prevActive instanceof HTMLElement) {
+        prevActive.focus();
+      }
+    };
+  }, [onClose]);
+
+  if (!item) return null;
 
   return (
-    <div 
-      className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/80 backdrop-blur-md p-4 sm:p-6 animate-in fade-in duration-200"
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/80 backdrop-blur-sm p-4 sm:p-6"
       onClick={onClose}
+      role="presentation"
     >
-      <div 
-        className="relative max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-zinc-200 max-h-[90vh] flex flex-col"
-        onClick={(e) => e.stopPropagation()}
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="image-modal-title"
+        className="relative max-w-3xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-zinc-200 max-h-[90vh] flex flex-col"
+        onClick={(event) => event.stopPropagation()}
       >
-        {/* Top Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-100 bg-zinc-50/60">
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-xs px-2.5 py-1 rounded bg-zinc-200/70 text-zinc-700 font-medium">
-              {category || 'Community Evidence'}
-            </span>
-            {badge && (
-              <span className="font-mono text-xs px-2.5 py-1 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium">
-                {badge}
-              </span>
-            )}
-          </div>
-          <button 
+        <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-zinc-200 bg-zinc-50">
+          <span className="font-mono text-xs text-zinc-600 font-medium">{item.category}</span>
+          <button
+            ref={closeButtonRef}
+            type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-700 hover:bg-zinc-200/50 transition-colors"
-            aria-label="Close"
+            className="p-1.5 rounded-lg text-zinc-500 hover:text-zinc-900 hover:bg-zinc-200/70 transition-colors"
+            aria-label="Close photo dialog"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
-        {/* Image Preview */}
-        <div className="relative bg-zinc-950 flex items-center justify-center overflow-hidden max-h-[60vh]">
-          <img 
-            src={image} 
-            alt={title} 
+        <div className="bg-zinc-950 flex items-center justify-center overflow-hidden max-h-[60vh]">
+          <img
+            src={item.image}
+            alt={item.alt}
             className="max-h-[60vh] w-auto max-w-full object-contain"
           />
         </div>
 
-        {/* Content Details */}
-        <div className="p-6 bg-white overflow-y-auto">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-            <h3 className="text-lg font-bold text-zinc-900 tracking-tight">
-              {title}
+        <div className="p-5 sm:p-6 bg-white overflow-y-auto space-y-1.5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <h3 id="image-modal-title" className="text-base sm:text-lg font-bold text-zinc-950">
+              {item.title}
             </h3>
-            {location && (
-              <div className="flex items-center gap-1.5 text-xs text-zinc-500 font-mono">
-                <MapPin className="w-3.5 h-3.5 text-zinc-400" />
-                <span>{location}</span>
-              </div>
-            )}
+            <span className="inline-flex items-center gap-1 text-xs font-mono text-zinc-500">
+              <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>{item.location}</span>
+            </span>
           </div>
-          <p className="text-sm text-zinc-600 leading-relaxed">
-            {description}
-          </p>
+          <p className="text-sm text-zinc-600 leading-relaxed">{item.description}</p>
         </div>
       </div>
     </div>
