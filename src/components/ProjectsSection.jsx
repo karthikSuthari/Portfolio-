@@ -1,217 +1,210 @@
 import React, { useState } from 'react';
-import { engineeringProjects } from '../data/portfolioData';
-import { 
-  Github, 
-  ExternalLink, 
-  ArrowRight, 
-  Layers, 
-  Code2, 
-  CheckCircle2, 
-  Terminal, 
-  Cpu,
-  Smartphone,
-  Server,
-  Sparkles
-} from 'lucide-react';
+import { selectedProjects } from '../data/portfolioData';
+import { Github, ExternalLink, Trophy, Clock, CheckCircle2 } from 'lucide-react';
+
+const filterOptions = [
+  { id: 'all', label: 'All (4)' },
+  { id: 'ai', label: 'AI & Automation' },
+  { id: 'fullstack', label: 'Full-Stack & Web' },
+  { id: 'android', label: 'Android' },
+];
+
+function StatusBadge({ badge }) {
+  if (!badge) return null;
+  if (badge.tone === 'emerald') {
+    return (
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+        {badge.label.includes('1st') ? (
+          <Trophy className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+        ) : (
+          <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+        )}
+        <span>{badge.label}</span>
+      </span>
+    );
+  }
+  if (badge.tone === 'amber') {
+    return (
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold">
+        <Clock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+        <span>{badge.label}</span>
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-zinc-100 border border-zinc-200 text-zinc-700 text-xs font-medium">
+      {badge.label}
+    </span>
+  );
+}
 
 export default function ProjectsSection() {
-  const [filter, setFilter] = useState('all');
+  const [activeFilter, setActiveFilter] = useState('all');
 
-  const categories = [
-    { id: 'all', label: 'All Systems (5)' },
-    { id: 'ai', label: 'Applied AI & RAG' },
-    { id: 'mobile', label: 'Android & Mobile OS' },
-    { id: 'cloud', label: 'Cloud Automation' },
-    { id: 'fullstack', label: 'Full-Stack & Product' },
-  ];
-
-  const filteredProjects = filter === 'all' 
-    ? engineeringProjects 
-    : engineeringProjects.filter(p => p.category === filter);
+  const filtered =
+    activeFilter === 'all'
+      ? selectedProjects
+      : selectedProjects.filter((project) => project.category === activeFilter);
 
   return (
-    <section id="projects" className="py-20 bg-zinc-50/70 border-b border-zinc-200 scroll-mt-16">
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+      className="py-20 bg-[#fafafa] border-b border-zinc-200 scroll-mt-16"
+    >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        
-        {/* Section Header */}
+        {/* Header + Filters */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div className="max-w-2xl space-y-3">
-            <div className="text-xs font-mono uppercase tracking-widest text-zinc-500">
-              Selected Engineering Work
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950">
-              Engineered Systems & Applied AI
+          <div className="max-w-2xl space-y-2.5">
+            <p className="text-xs font-mono uppercase tracking-widest text-zinc-500">
+              Selected Projects
+            </p>
+            <h2
+              id="projects-heading"
+              className="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950"
+            >
+              Other Builds &amp; Prototypes
             </h2>
             <p className="text-base text-zinc-600">
-              Production systems, contest prototypes, and open-source architectures spanning 
-              autonomous data pipelines, Android OS update intelligence, and RAG retrieval.
+              A focused set of products and prototypes covering AI automation, full-stack commerce, RAG retrieval, and Android development.
             </p>
           </div>
 
-          {/* Interactive Category Filter Pills */}
-          <div className="flex flex-wrap gap-1.5 p-1 bg-white rounded-xl border border-zinc-200 shadow-subtle">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setFilter(cat.id)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                  filter === cat.id
-                    ? 'bg-zinc-900 text-white shadow-sm'
-                    : 'text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100'
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
+          <div
+            role="group"
+            aria-label="Filter projects by category"
+            className="inline-flex flex-wrap gap-1.5 p-1 bg-white rounded-xl border border-zinc-200 shadow-subtle"
+          >
+            {filterOptions.map((option) => {
+              const isSelected = activeFilter === option.id;
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => setActiveFilter(option.id)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                    isSelected
+                      ? 'bg-zinc-900 text-white'
+                      : 'text-zinc-600 hover:text-zinc-950 hover:bg-zinc-100'
+                  }`}
+                >
+                  {option.label}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Projects Grid */}
-        <div className="space-y-10">
-          {filteredProjects.map((project, index) => (
-            <div 
+        {/* Project Cards Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {filtered.map((project) => (
+            <article
               key={project.id}
-              className="bg-white rounded-2xl border border-zinc-200/90 shadow-card overflow-hidden transition-all hover:border-zinc-300"
+              id={`project-${project.id}`}
+              className="bg-white rounded-2xl border border-zinc-200 shadow-card flex flex-col justify-between p-6 sm:p-7 scroll-mt-24 hover:border-zinc-300 transition-colors"
             >
-              
-              {/* Project Card Header */}
-              <div className="p-6 md:p-8 border-b border-zinc-100 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-zinc-50/40">
+              <div className="space-y-5">
+                {/* Top row: Category & Status */}
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">
+                    {project.categoryLabel}
+                  </span>
+                  <StatusBadge badge={project.statusBadge} />
+                </div>
+
+                {/* Title */}
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs px-2.5 py-0.5 rounded bg-zinc-200/80 text-zinc-700 font-semibold">
-                      PROJECT 0{index + 1}
-                    </span>
-                    <span className="font-mono text-xs text-zinc-500">
-                      {project.badge}
-                    </span>
-                  </div>
                   <h3 className="text-xl sm:text-2xl font-bold text-zinc-950 tracking-tight">
                     {project.name}
                   </h3>
-                  <div className="text-xs text-zinc-500 font-mono">
-                    Role: <span className="text-zinc-800 font-medium">{project.role}</span>
-                  </div>
+                  <p className="text-sm font-medium text-zinc-600">{project.subtitle}</p>
                 </div>
 
-                {/* Repository / Live link buttons */}
-                <div className="flex items-center gap-3">
-                  {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-zinc-300 bg-white hover:bg-zinc-50 text-zinc-800 text-xs font-semibold shadow-subtle transition-all"
-                    >
-                      <Github className="w-4 h-4 text-zinc-700" />
-                      <span>View Repository</span>
-                      <ExternalLink className="w-3.5 h-3.5 text-zinc-400" />
-                    </a>
-                  )}
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold shadow-subtle transition-all"
-                    >
-                      <span>View Live</span>
-                      <ExternalLink className="w-3.5 h-3.5 text-zinc-300" />
-                    </a>
-                  )}
-                </div>
+                {/* Summary */}
+                <p className="text-sm text-zinc-700 leading-relaxed">{project.summary}</p>
+
+                {/* Key Features */}
+                <ul className="space-y-2 text-xs sm:text-[13px] text-zinc-600">
+                  {project.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-2.5">
+                      <span
+                        className="w-1.5 h-1.5 rounded-full bg-zinc-400 shrink-0 mt-1.5"
+                        aria-hidden="true"
+                      />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Compact Pipeline Flow (when helpful) */}
+                {project.pipeline && (
+                  <div className="p-3.5 rounded-xl bg-zinc-50 border border-zinc-200/80">
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 mb-2">
+                      Pipeline
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-zinc-700">
+                      {project.pipeline.map((step, idx) => (
+                        <React.Fragment key={step}>
+                          <span className="px-2 py-0.5 rounded bg-white border border-zinc-200">
+                            {step}
+                          </span>
+                          {idx < project.pipeline.length - 1 && (
+                            <span className="text-zinc-400" aria-hidden="true">→</span>
+                          )}
+                        </React.Fragment>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {project.note && (
+                  <p className="text-xs text-zinc-500 italic leading-relaxed">{project.note}</p>
+                )}
               </div>
 
-              {/* Project Card Body */}
-              <div className="p-6 md:p-8 space-y-7">
-                
-                {/* Summary */}
-                <p className="text-sm text-zinc-700 leading-relaxed font-normal">
-                  {project.summary}
-                </p>
-
-                {/* Problem vs Solution Split */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  <div className="p-4 rounded-xl bg-zinc-50 border border-zinc-200/70 space-y-1.5">
-                    <div className="text-xs font-mono uppercase text-zinc-500">Problem Statement</div>
-                    <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed">
-                      {project.problem}
-                    </p>
-                  </div>
-
-                  <div className="p-4 rounded-xl bg-zinc-50 border border-zinc-200/70 space-y-1.5">
-                    <div className="text-xs font-mono uppercase text-zinc-500">Engineered Solution</div>
-                    <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed">
-                      {project.solution}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Workflow Pipeline Visualization */}
-                {project.workflowSteps && project.workflowSteps.length > 0 && (
-                  <div className="space-y-3">
-                    <div className="text-xs font-mono uppercase tracking-wider text-zinc-500 flex items-center gap-2">
-                      <Terminal className="w-3.5 h-3.5" />
-                      <span>Pipeline Architecture & Execution Flow</span>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-                      {project.workflowSteps.map((step) => (
-                        <div 
-                          key={step.step}
-                          className="p-3.5 rounded-xl bg-zinc-50 border border-zinc-200/80 flex flex-col justify-between space-y-2 relative"
-                        >
-                          <div>
-                            <div className="flex items-center justify-between">
-                              <span className="font-mono text-xs font-bold text-zinc-400">{step.step}</span>
-                              <span className="w-1.5 h-1.5 rounded-full bg-zinc-300"></span>
-                            </div>
-                            <div className="text-xs font-bold text-zinc-900 mt-1">{step.title}</div>
-                          </div>
-                          <div className="text-[11px] text-zinc-600 leading-relaxed">{step.desc}</div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Technical Decisions & Learnings */}
-                {project.engineeringLearnings && (
-                  <div className="space-y-2.5">
-                    <div className="text-xs font-mono uppercase tracking-wider text-zinc-500">
-                      Engineering Decisions & Takeaways
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                      {project.engineeringLearnings.map((learning, idx) => (
-                        <div 
-                          key={idx}
-                          className="p-3.5 rounded-lg bg-zinc-50/80 border border-zinc-200/70 text-xs text-zinc-700 leading-relaxed flex items-start gap-2"
-                        >
-                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                          <span>{learning}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Tech Stack Pills */}
-                <div className="pt-4 border-t border-zinc-100 flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-mono text-zinc-400 mr-2 uppercase">Stack:</span>
+              {/* Footer: Tech stack & Links */}
+              <div className="mt-6 pt-5 border-t border-zinc-100 space-y-4">
+                <div className="flex flex-wrap gap-1.5">
                   {project.stack.map((tech) => (
-                    <span 
+                    <span
                       key={tech}
-                      className="px-2.5 py-1 rounded-md bg-zinc-100 border border-zinc-200/60 text-zinc-800 font-mono text-xs font-medium"
+                      className="px-2.5 py-1 rounded-md bg-zinc-100 text-zinc-800 font-mono text-xs"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
 
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-zinc-900 text-white hover:bg-zinc-800 text-xs font-semibold transition-colors"
+                    >
+                      <span>Visit Live Website</span>
+                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  )}
+
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-50 text-xs font-semibold transition-colors"
+                    >
+                      <Github className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>View on GitHub</span>
+                    </a>
+                  )}
+                </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
-
       </div>
     </section>
   );

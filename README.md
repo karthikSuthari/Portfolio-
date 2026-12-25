@@ -1,67 +1,104 @@
-# Karthik Suthari — Personal Founder & Engineering Portfolio
+# Karthik Suthari — Portfolio Website
 
-An editorial-grade personal portfolio engineered for **Karthik Suthari** — Computer Science Engineering Student at CMR Engineering College, Founder of **EventBridge.Tech**, and Applied AI / Full-Stack Builder.
+Personal portfolio for **Karthik Suthari**, a pre-final-year B.Tech Computer Science and Engineering student at CMR Engineering College, Hyderabad (2024–2028), founder of [EventBridge](https://www.eventbridge.tech/), and aspiring software engineer.
 
-Built with **React 18, Vite, Tailwind CSS, Lucide Icons, and PostCSS**.
+Live site: **https://karthiksuthari.github.io/Portfolio-/**
 
 ---
 
-## 🚀 Live Preview & Development
+## Tech Stack
 
-### 1. Development Server
+- **React 18** + **Vite 5**
+- **Tailwind CSS 3** + PostCSS
+- **Lucide React** icons
+
+---
+
+## Sections
+
+1. **Hero** — Positioning, key verified metrics (572 EventBridge users, 15 events, 250 LeetCode solved, 10+ hackathons participated in, 8.36 CGPA, 1st-place hackathon win), resume view/download, and contact links.
+2. **EventBridge (Flagship Project)** — Problem, solution, impact, contribution, system architecture, AI matching and PostgreSQL job queues, security/payments, and implemented vs planned status.
+   - `EVENTBRIDGE`, `eventbridge_backend`, and `EB-APP` are presented as components of one unified product. Source repositories are private.
+3. **Selected Projects** — Filterable showcase:
+   - **OppFlux** — AI Opportunity Discovery ([Live site](https://www.eventbridge.tech/oppflux))
+   - **GiGPoint** — B2B & Retail Commerce PWA (1st place at a hackathon)
+   - **InsureIQ** — Insurance Policy RAG Assistant
+   - **HexNil** — Android Device Diagnostics (*In Progress*)
+4. **Technical Skills** — Transparently separated into **Core Technical Skills** (personally known) and **Technologies Used in Projects** (used with AI-assisted development).
+5. **Achievements & Community Snapshots** — Verified outcomes and developer event photographs.
+6. **Leadership & Community** — Cloud Junction Campus Lead, IIT Roorkee E-Summit ’27 Campus Ambassador, and GeeksforGeeks Campus Mantri.
+7. **Education** — CMR Engineering College (B.Tech CSE, 2024–2028, CGPA 8.36/10) and Alphores Junior College (Intermediate, 2022–2024, 97.4%).
+8. **Contact** — Copyable email address, `mailto:` draft composer modal, resume PDF viewer/download, and online profiles.
+
+---
+
+## Local Setup
+
 ```bash
-npm install
+npm ci
 npm run dev
 ```
-Runs the live development server on `http://localhost:3000`.
 
-### 2. Production Build & Local Preview
+Vite serves the source entry (`dev.html`) at `http://localhost:3000/Portfolio-/` (and automatically rewrites `/` to `/Portfolio-/dev.html`).
+
+---
+
+## Production Build & Preview
+
 ```bash
 npm run build
 npm run preview
 ```
-Serves the optimized production distribution on `http://localhost:4173`.
+
+### How the Build Works
+
+- Source HTML entry is `dev.html` (Vite `base: '/Portfolio-/'`).
+- `npm run build` runs `vite build` into `docs/`, then executes `scripts/finalize-build.mjs`, which:
+  1. Renames `docs/dev.html` to `docs/index.html`.
+  2. Generates a styled `docs/404.html` (`noindex`) pointing back to `/Portfolio-/`.
+  3. Writes `docs/.nojekyll`.
+  4. Removes stale hashed Vite bundle files from root `assets/` and syncs compiled output from `docs/` to the repository root so GitHub Pages continues serving cleanly from branch `main` (`/`).
 
 ---
 
-## 📂 Architecture & Key Sections
+## GitHub Pages Deployment
 
-1. **Top Status Bar & Sticky Header**: Real-time status badge ("Founder @ EventBridge · Open for Fellowships & Roles"), navigation shortcuts, and direct PDF download button.
-2. **Hero Dossier**: Grounded positioning, real portrait, verified academic proof chips (B.E. CSE CGPA: 8.36, Class XII: 97.4%, 10+ Hackathons), and verified links (GitHub, LinkedIn, LeetCode).
-3. **EventBridge.Tech Flagship Case Study**:
-   - The Problem & Cross-College Mission
-   - Interactive Architecture Tabs:
-     - *Semantic Teammate Matching Engine* (`pgvector` + Gemini embeddings + Cosine similarity)
-     - *Profile-based Skill-Gap & Roadmaps* (Gemini 2.5 Flash + TF-IDF microservice)
-     - *Firestore-to-Supabase Compatibility Layer* (Client-side document array emulation)
-     - *Production Reliability Stack* (React 18, FastAPI, Node.js, PM2, Sentry telemetry, Winston logs)
-     - *Status & Roadmap* (Launched vs In-Development vs Planned)
-4. **Selected Engineering Projects**:
-   - **OppFlux**: AI Opportunity Discovery Engine (RSS + Puppeteer -> Gemini & Groq/Llama 3.3 -> Discord HITL moderation -> Oracle Cloud VM + Google Sheets/Drive).
-   - **Health Insurance Policy RAG Assistant**: Document QA with LangChain, semantic PDF chunking, and grounded prompt constraints.
-5. **Founder Story ("Why I Build")**: Deep narrative highlighting campus friction, the shift from scripting to systems architecture, and community-driven building.
-6. **Leadership & Photographic Proof**: Real photo gallery featuring:
-   - *Google Cloud Build with Gemini* (developer summit)
-   - *Workday Developers First Offline Meetup at Deloitte University*
-   - *iQOO 15 Launch & Quester Contest*
-   - *GeeksforGeeks Campus Mantri*
-   - *YUKTI National Innovation Repository (Ministry of Education)*
-   - *10+ Hackathons Competitor*
-7. **Engineering Principles**: 4 core tenets (Execution over hype, Factual grounding over unconstrained AI, Pragmatic architecture & velocity, Ground-level community understanding).
-8. **Technical Arsenal**: Categorized matrix of languages, backend APIs, applied AI, databases, and developer tooling (no arbitrary percentage bars).
-9. **Milestones & Trajectory**: Chronological timeline from Class XII to B.E. CSE and startup milestones.
-10. **Initiate Collaboration Hub**: One-click email copy with visual feedback, tailored inquiry composer, and downloadable resume.
+This repository deploys to GitHub Pages directly from branch `main` (root `/`) with `.nojekyll` enabled, and also keeps a complete mirror in `docs/`.
+
+1. Update source files under `src/`, `public/`, or `dev.html` — never edit minified files in `assets/` or `docs/assets/` directly.
+2. Run `npm ci` and `npm run build`.
+3. Verify the site locally with `npm run preview` (open `http://localhost:4173/Portfolio-/`).
+4. Commit and push the updated source files alongside regenerated `docs/` and root deployment files.
+
+*Optional cleanup:* If you later change GitHub Pages settings (**Settings → Pages → Build and deployment → Source**) to `main` / `/docs` (or a GitHub Actions workflow), you can stop syncing compiled files to the repository root.
 
 ---
 
-## 📦 Deployment (One-Click)
+## Repository Structure
 
-### Deploy to Vercel
-```bash
-npx vercel
+```text
+├── dev.html                      # Vite HTML source entry (SEO, OG, JSON-LD)
+├── vite.config.js                # Vite config (base: '/Portfolio-/', outDir: 'docs')
+├── scripts/
+│   └── finalize-build.mjs        # Post-build rename, 404.html, and Pages sync
+├── public/
+│   ├── Karthik_Suthari_Resume.pdf
+│   ├── assets/                   # Authentic portrait & event photos
+│   ├── favicon.svg
+│   ├── og-image.png
+│   ├── robots.txt
+│   └── sitemap.xml
+├── src/
+│   ├── data/portfolioData.js     # Centralized portfolio content
+│   ├── components/               # Reusable accessible UI components
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+└── docs/                         # Generated production build output
 ```
 
-### Deploy to Netlify
-```bash
-npx netlify deploy --prod --dir=dist
-```
+---
+
+## Updating the Resume
+
+Replace `public/Karthik_Suthari_Resume.pdf` with the exported PDF from Google Docs, update `siteConfig.resumeSizeLabel` in `src/data/portfolioData.js` if the file size changes, and re-run `npm run build`.
